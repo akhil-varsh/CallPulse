@@ -54,7 +54,7 @@ export default function Page() {
             ))}
           </nav>
           <div className="topbar-meta">
-            <a className="github-link" href="https://github.com/akhil-varsh/CallPulse" target="_blank" rel="noopener noreferrer" aria-label="View CallPulse on GitHub" title="View on GitHub">
+            <a className="github-link" href="https://github.com/akhil-varsh/CallPulse" target="_blank" rel="noopener noreferrer" aria-label="View CallPulse on GitHub" title="View on GitHub">GitHub
               <ExternalLink />
             </a>
             <span className="avatar" aria-label="Signed in as Akhil">AK</span>
