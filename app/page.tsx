@@ -21,6 +21,9 @@ export default function Page() {
   const [current, select] = useState(calls[0])
   const [tab, setTab] = useState(0)
   const [modal, show] = useState(false)
+  const connectedCount = calls.filter(call => call.connected).length
+  const transferCount = calls.filter(call => call.outcome === 'Transferred to Human').length
+  const dropCount = calls.filter(call => call.outcome === 'Dropped').length
 
   function inspect(call: CallRecord) {
     select(call)
@@ -57,11 +60,27 @@ export default function Page() {
         </div>
       </header>
       <main className="wrap">
-        <section className="page-heading">
-          <div>
-            <div className="eyebrow"><span className="status-dot" />{heading[0]}</div>
-            <h1>{heading[1]}</h1>
-            <p>{heading[2]}</p>
+        <section className={`page-heading ${tab === 0 ? 'overview-banner' : ''}`}>
+          <div className={tab === 0 ? 'overview-content' : ''}>
+            <div className="overview-copy">
+              <div className="eyebrow"><span className="status-dot" />{heading[0]}</div>
+              <h1>{heading[1]}</h1>
+              <p>{heading[2]}</p>
+            </div>
+            {tab === 0 && (
+              <div className="overview-glance">
+                <span className="overview-glance-label">DEMO DATASET · ALL CALLS</span>
+                <div className="overview-summary">
+                  <strong>{String(calls.length).padStart(2, '0')}</strong>
+                  <span>conversation<br />records</span>
+                </div>
+                <div className="overview-breakdown">
+                  <div><span>Connected</span><strong>{connectedCount}</strong></div>
+                  <div><span>Transfers</span><strong>{transferCount}</strong></div>
+                  <div><span>Drops</span><strong>{dropCount}</strong></div>
+                </div>
+              </div>
+            )}
           </div>
           <button className="primary" onClick={() => show(true)}><AudioLines />Analyze a call</button>
         </section>

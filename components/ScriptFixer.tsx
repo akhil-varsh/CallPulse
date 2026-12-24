@@ -21,6 +21,7 @@ export default function ScriptFixer({ calls }: { calls: CallRecord[] }) {
 
   async function generate(live: boolean) {
     setStatus('Generating…')
+    save(undefined)
     setSource(undefined)
     try {
       const response = await fetch('/api/fix-script', {

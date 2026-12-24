@@ -7,7 +7,11 @@ export async function judge<T>(task:string,input:unknown,schema:z.ZodType<T>){
  const response=await fetch(gemini?'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent':'https://api.sarvam.ai/v1/chat/completions',{
  method:'POST',headers:{'content-type':'application/json',[gemini?'x-goog-api-key':'api-subscription-key']:available!},
  body:JSON.stringify(gemini?{contents:[{parts:[{text:system+'\n'+content}]}],generationConfig:{responseMimeType:'application/json'}}:{model:'sarvam-105b',messages:[{role:'system',content:system},{role:'user',content}],response_format:{type:'json_object'}})})
- if(!response.ok) throw Error()
+ if(!response.ok) throw Error(`Model request failed with HTTP ${response.status}.`)
  const result=await response.json()
- return schema.parse(JSON.parse(gemini?result.candidates[0].content.parts[0].text:result.choices[0].message.content))
+ const text=gemini?result.candidates?.[0]?.content?.parts?.[0]?.text:result.choices?.[0]?.message?.content
+ if(typeof text!=='string') throw Error('Model response did not contain JSON text.')
+ let parsed:unknown
+ try{parsed=JSON.parse(text)}catch{throw Error('Model response contained invalid JSON.')}
+ return schema.parse(parsed)
 }

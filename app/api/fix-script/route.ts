@@ -130,8 +130,22 @@ export async function POST(req: Request) {
           'X-Generation-Model': gemini ? 'Gemini' : 'Sarvam-105B',
         },
       })
-    } catch {
-      return Response.json({ error: 'Generation failed. Retry or use the cached baseline.' }, { status: 502 })
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        const fields = [...new Set(error.issues.map(issue => issue.path.join('.') || 'response'))]
+        console.error('[fix-script] Live response failed schema validation:', fields)
+        return Response.json({
+          error: `The live model returned a response that did not match the Script Lab format (${fields.join(', ')}). Retry or use the cached baseline.`,
+        }, { status: 502 })
+      }
+      const message = error instanceof Error ? error.message : 'Unknown model error.'
+      console.error('[fix-script] Live model request failed:', message)
+      const status = message.match(/Model request failed with HTTP (\d{3})\./)?.[1]
+      return Response.json({
+        error: status
+          ? `The live model provider returned HTTP ${status}. Check its API key, quota, and Vercel function logs.`
+          : 'The live model returned an unusable response. Retry or use the cached baseline, and check Vercel function logs for details.',
+      }, { status: 502 })
     }
   }
 
