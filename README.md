@@ -78,17 +78,20 @@ Add `--verify-stt` only when you want to run the optional paired Sarvam transcri
 ## How it fits together
 
 ```mermaid
+
 flowchart LR
-  Calls[Annotated calls.json] --> Dashboard[Next.js dashboard]
-  Calls --> Generator[Python audio generator]
-  Generator --> Bulbul[Sarvam Bulbul]
-  Bulbul --> WAV[public/calls WAVs]
+  Calls["Annotated calls.json"] --> Dashboard["Next.js dashboard"]
+  Calls --> Generator["Python audio generator"]
+  Generator --> Bulbul["Sarvam Bulbul"]
+  Bulbul --> WAV["public/calls WAVs"]
   WAV --> Dashboard
-  Dashboard --> Analyze[/api/analyze]
-  Analyze --> STT[Sarvam speech-to-text]
-  Dashboard --> Script[/api/fix-script]
-  Script --> Cache[Cached baselines]
-  Script --> Model[Sarvam or Gemini]
+  Dashboard --> Analyze["/api/analyze"]
+  Analyze --> STT["Sarvam speech-to-text"]
+  Dashboard --> Script["/api/fix-script"]
+  Script --> Cache["Cached baselines"]
+  Script --> Model["Sarvam or Gemini"]
+
+
 ```
 
 ## Checks
