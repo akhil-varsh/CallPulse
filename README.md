@@ -78,17 +78,40 @@ Add `--verify-stt` only when you want to run the optional paired Sarvam transcri
 ## How it fits together
 
 ```mermaid
+Conversation with Gemini
+Chats are reviewed and used to train generative AI models. Gemini is AI and can make mistakes, including about people. You can manage your historyOpens in a new window, including info about your location. Learn more about your choicesOpens in a new window
+resolce
+The Mermaid diagram in How it fits together fails because Analyze[/api/analyze] contains a slash (/) inside square brackets, which Mermaid's lexer treats as unrecognized text.
+
+Fix
+Quote node labels that contain slashes or special characters:
+
+Mermaid
+
+Diagram
+
+Code
+
+Why it broke
+Unquoted [/api/analyze] triggers a lexical error in GitHub's Mermaid renderer.
+
+Using double quotes around every label keeps the node IDs (Calls, Analyze, Script) clean while allowing paths, spaces, and punctuation safely.
+
+```mermaid
+
 flowchart LR
-  Calls[Annotated calls.json] --> Dashboard[Next.js dashboard]
-  Calls --> Generator[Python audio generator]
-  Generator --> Bulbul[Sarvam Bulbul]
-  Bulbul --> WAV[public/calls WAVs]
+  Calls["Annotated calls.json"] --> Dashboard["Next.js dashboard"]
+  Calls --> Generator["Python audio generator"]
+  Generator --> Bulbul["Sarvam Bulbul"]
+  Bulbul --> WAV["public/calls WAVs"]
   WAV --> Dashboard
-  Dashboard --> Analyze[/api/analyze]
-  Analyze --> STT[Sarvam speech-to-text]
-  Dashboard --> Script[/api/fix-script]
-  Script --> Cache[Cached baselines]
-  Script --> Model[Sarvam or Gemini]
+  Dashboard --> Analyze["/api/analyze"]
+  Analyze --> STT["Sarvam speech-to-text"]
+  Dashboard --> Script["/api/fix-script"]
+  Script --> Cache["Cached baselines"]
+  Script --> Model["Sarvam or Gemini"]
+
+
 ```
 
 ## Checks
