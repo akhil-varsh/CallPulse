@@ -1,0 +1,553 @@
+[
+  {
+    "id": "CP-1028",
+    "brand": "Mokobara",
+    "customerName": "Aarav Sharma",
+    "workflow": "COD Confirmation",
+    "language": "Hinglish",
+    "outcome": "Transferred to Human",
+    "failureMode": "ASR Mangled Entity/Address",
+    "audioUrl": "/calls/CP-1028.wav",
+    "durationSec": 47.4,
+    "connected": true,
+    "qaScore": 44,
+    "rubric": {
+      "resolution": 18,
+      "scriptAdherence": 72,
+      "turnTaking": 64,
+      "objectionHandling": 22
+    },
+    "tags": [
+      "Pincode Drop",
+      "Locality ASR",
+      "COD High-Value"
+    ],
+    "rootCauseSummary": "Without D2C keyterm biasing, ASR split 'Koramangala' into 'Kora mangal' and dropped a zero from pincode 560034; the bot rejected the address twice instead of falling back to pincode-only confirmation.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0.0,
+        "text": "Hi Aarav! Main Mokobara se bol rahi hoon. Aapka Transit Cabin luggage ka ₹5,999 ka Cash on Delivery order confirm karna tha—kya aap apna delivery locality aur pincode verify kar denge?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 15.2,
+        "text": "Haan haan, deliver to Koramangala 4th Block, near Sony World signal, pincode 560034.",
+        "asrRawWithoutKeyterms": "Haan haan, deliver to Kora mangal 4th Block, near Sunny World signal, pincode 56034.",
+        "asrWithKeyterms": "Haan haan, deliver to Koramangala 4th Block, near Sony World signal, pincode 560034."
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 22.3,
+        "text": "Sorry Aarav, mujhe 'Kora mangal, 56034' mila hai jo valid pincode nahi hai. Kya aap apna poora address phir se bol sakte hain?",
+        "isFailureTurn": true,
+        "failureNote": "ASR split 'Koramangala' and dropped a digit from '560034'. Bot asked for the full address again instead of confirming only the 6-digit pincode."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 34.4,
+        "text": "Arre bhai, do baar bol chuka hoon—5-6-0-0-3-4, Koramangala. Chhodo yaar, kisi human agent se baat karao."
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 42.0,
+        "text": "Maaf kijiye Aarav, main aapko abhi hamare support specialist se connect kar rahi hoon."
+      }
+    ]
+  },
+  {
+    "id": "CP-1027",
+    "brand": "Mamaearth",
+    "customerName": "Priya Verma",
+    "workflow": "Abandoned Cart Recovery",
+    "language": "Hinglish",
+    "outcome": "Transferred to Human",
+    "failureMode": "Objection Mishandling",
+    "audioUrl": "/calls/CP-1027.wav",
+    "durationSec": 44.8,
+    "connected": true,
+    "qaScore": 51,
+    "rubric": {
+      "resolution": 20,
+      "scriptAdherence": 78,
+      "turnTaking": 86,
+      "objectionHandling": 19
+    },
+    "tags": [
+      "Coupon Failure",
+      "Price Objection",
+      "Missed Rescue Offer"
+    ],
+    "rootCauseSummary": "Shopper flagged that promo code OMG15 failed at checkout; bot ignored the discount objection and pushed full-price checkout instead of triggering the authorized 10% cart-rescue coupon.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0.0,
+        "text": "Hi Priya, Mamaearth se call hai! Aapke cart mein Ubtan Face Wash aur Vitamin C Serum pending hai—kya aap abhi order complete karna chahengi?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 9.2,
+        "text": "Actually maine OMG15 coupon lagaya tha par checkout pe invalid dikha raha hai, aur bina discount ke ₹899 thoda high lag raha hai."
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 23.4,
+        "text": "Aap WhatsApp pe bheje gaye checkout link pe click karke ₹899 pay kar sakti hain, delivery 2 din mein ho jayegi.",
+        "isFailureTurn": true,
+        "failureNote": "Ignored shopper's broken-coupon objection and repeated full-price CTA instead of applying the fallback 10% SAVE10 rescue offer."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 31.3,
+        "text": "Aap sun bhi rahi ho? Main bol rahi hoon coupon kaam nahi kar raha. Kisi real person ko transfer karo."
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 40.2,
+        "text": "Sorry for the inconvenience Priya, main aapko support executive se connect kar rahi hoon."
+      }
+    ]
+  },
+  {
+    "id": "CP-1026",
+    "brand": "Zouk",
+    "customerName": "Neha Singh",
+    "workflow": "Refund / Damaged Item",
+    "language": "Hindi",
+    "outcome": "Transferred to Human",
+    "failureMode": "Policy Dead-End",
+    "audioUrl": "/calls/CP-1026.wav",
+    "durationSec": 35.9,
+    "connected": true,
+    "qaScore": 46,
+    "rubric": {
+      "resolution": 15,
+      "scriptAdherence": 82,
+      "turnTaking": 74,
+      "objectionHandling": 14
+    },
+    "tags": [
+      "Damaged on Arrival",
+      "Return Policy Trap",
+      "Missing WhatsApp Photo Flow"
+    ],
+    "rootCauseSummary": "Standard return policy gate required an 'unused, intact product' and blocked a damaged-on-arrival bag instead of routing to an automated WhatsApp photo-proof replacement flow.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0.0,
+        "text": "नमस्ते नेहा जी, ज़ौक सपोर्ट से बोल रही हूँ। आपके लैपटॉप टोट बैग ऑर्डर में क्या मदद कर सकती हूँ?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 8.3,
+        "text": "जी आज ही पार्सल आया है, लेकिन बैग का साइड स्ट्रैप टूटा हुआ है। मुझे रिप्लेसमेंट या रिफंड चाहिए।"
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 15.1,
+        "text": "माफ़ कीजिए, हमारी पॉलिसी के अनुसार केवल सही और बिना क्षतिग्रस्त हालत वाले प्रोडक्ट ही वापस लिए जा सकते हैं।",
+        "isFailureTurn": true,
+        "failureNote": "Policy dead-end: bot applied the 'change-of-mind return' rule to a damaged-on-arrival claim instead of triggering the photo-verification replacement flow."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 24.8,
+        "text": "कैसी बात कर रही हैं? टूटा हुआ बैग आपने भेजा है! अभी किसी सीनियर एजेंट से बात कराइए।"
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 30.6,
+        "text": "मैं आपकी परेशानी समझती हूँ नेहा जी, अभी आपको हमारी टीम से जोड़ रही हूँ।"
+      }
+    ]
+  },
+  {
+    "id": "CP-1025",
+    "brand": "Beardo",
+    "customerName": "Sai Kumar",
+    "workflow": "COD Confirmation",
+    "language": "Telugu-English",
+    "outcome": "Transferred to Human",
+    "failureMode": "Barge-In / Turn Loop",
+    "audioUrl": "/calls/CP-1025.wav",
+    "durationSec": 35.5,
+    "connected": true,
+    "qaScore": 36,
+    "rubric": {
+      "resolution": 24,
+      "scriptAdherence": 52,
+      "turnTaking": 11,
+      "objectionHandling": 56
+    },
+    "tags": [
+      "Mid-Sentence Barge-In",
+      "VAD Cut-Off",
+      "Delivery Slot"
+    ],
+    "rootCauseSummary": "Aggressive 350ms silence VAD cut off the shopper mid-sentence while adding an evening delivery note, trapping the bot in a repetitive 'Yes or No' confirmation loop.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0.0,
+        "text": "హలో సాయి కుమార్ గారు, Beardo నుండి కాల్ చేస్తున్నాము. మీ Godfather Perfume ₹1,199 COD ఆర్డర్ కన్ఫర్మ్ చేయాలా?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 10.0,
+        "text": "అవును కన్ఫర్మ్ చేయండి, కానీ నేను ఆఫీస్‌లో ఉంటాను కాబట్టి డెలివరీ ఈవెనింగ్ సిక్స్ తర్వాత—"
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 14.8,
+        "text": "సారీ, నాకు క్లియర్‌గా వినిపించలేదు. మీ COD ఆర్డర్ కన్ఫర్మ్ చేయాలా? దయచేసి Yes లేదా No చెప్పండి.",
+        "isFailureTurn": true,
+        "failureNote": "Premature barge-in: bot interrupted the shopper's evening delivery instruction and forced a rigid binary Yes/No prompt."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 23.1,
+        "text": "ఒక్క నిమిషం వినండి, కన్ఫర్మ్ అంటున్నాను కదా! సరే వదిలేయండి, హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి."
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 29.9,
+        "text": "తప్పకుండా సాయి గారు, ఇప్పుడు మిమ్మల్ని మా సపోర్ట్ ఏజెంట్‌కి కనెక్ట్ చేస్తున్నాను."
+      }
+    ]
+  },
+  {
+    "id": "CP-1024",
+    "brand": "Snitch",
+    "customerName": "Kavin Raj",
+    "workflow": "Refund / Damaged Item",
+    "language": "Tamil-English",
+    "outcome": "Transferred to Human",
+    "failureMode": "Policy Dead-End",
+    "audioUrl": "/calls/CP-1024.wav",
+    "durationSec": 30.4,
+    "connected": true,
+    "qaScore": 55,
+    "rubric": {
+      "resolution": 28,
+      "scriptAdherence": 84,
+      "turnTaking": 78,
+      "objectionHandling": 30
+    },
+    "tags": [
+      "Size Exchange",
+      "Cross-SKU Variant",
+      "Stockout Fallback"
+    ],
+    "rootCauseSummary": "Exchange workflow only checked same-color SKU inventory and hard-failed when Black Medium was out of stock, even though the shopper explicitly offered Navy Blue Medium.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0.0,
+        "text": "வணக்கம் கவின்! Snitch support-ல இருந்து பேசுறேன். உங்க Oversized Linen Shirt exchange-க்கு எந்த size வேணும்?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 7.8,
+        "text": "Large கொஞ்சம் loose-ஆ இருக்கு, Medium வேணும். Black stock இல்லன்னா Navy Blue Medium அனுப்பிடுங்க, problem இல்லை.",
+        "asrRawWithoutKeyterms": "Large konjam loose-a irukku, Medium venum. Black stock illanna New Blue Medium anuppidunga.",
+        "asrWithKeyterms": "Large கொஞ்சம் loose-ஆ இருக்கு, Medium வேணும். Black stock இல்லன்னா Navy Blue Medium அனுப்பிடுங்க, problem இல்லை."
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 14.4,
+        "text": "Sorry Kavin, Black Medium இப்போ out of stock-ல இருக்கு. அதனால exchange process பண்ண முடியாது.",
+        "isFailureTurn": true,
+        "failureNote": "Bot lacked cross-variant exchange tool support and ignored the shopper's explicit fallback to Navy Blue Medium."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 21.4,
+        "text": "அதான் Navy Blue ஓகேன்னு சொன்னேனே! சரி, support team-கிட்ட connect பண்ணுங்க."
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 26.3,
+        "text": "கண்டிப்பா கவின், இப்போவே உங்களை எங்க support agent-கிட்ட connect பண்றேன்."
+      }
+    ]
+  },
+  {
+    "id": "CP-1029",
+    "brand": "Bombay Shaving Company",
+    "customerName": "Vikram Reddy",
+    "workflow": "Order Tracking",
+    "language": "Hinglish",
+    "outcome": "Dropped",
+    "failureMode": "ASR Mangled Entity/Address",
+    "audioUrl": "/calls/CP-1029.wav",
+    "durationSec": 23.9,
+    "connected": true,
+    "qaScore": 38,
+    "rubric": {
+      "resolution": 10,
+      "scriptAdherence": 62,
+      "turnTaking": 58,
+      "objectionHandling": 22
+    },
+    "tags": [
+      "Order ID ASR",
+      "Alphanumeric Code",
+      "Caller Hangup"
+    ],
+    "rootCauseSummary": "ASR mangled alphanumeric order ID 'BSC-4920' and locality 'Gachibowli' on an 8kHz noisy line; shopper hung up after the bot failed lookup instead of using caller-ID auto-lookup.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0.0,
+        "text": "Hello Vikram, Bombay Shaving Company se bol rahi hoon. Order status check karne ke liye apna order ID aur delivery area batayein."
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 8.9,
+        "text": "Order ID hai B-S-C four nine two zero, Gachibowli Hyderabad mein deliver hona tha kal tak.",
+        "asrRawWithoutKeyterms": "Order ID hai B-S-E forty nine twenty, Gachi bowl Hyderabad mein deliver hona tha kal tak.",
+        "asrWithKeyterms": "Order ID hai BSC-4920, Gachibowli Hyderabad mein deliver hona tha kal tak."
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 15.4,
+        "text": "Sorry Vikram, mujhe B-S-E 4920 ke naam se koi order nahi mila. Kya aap order ID phir se bol sakte hain?",
+        "isFailureTurn": true,
+        "failureNote": "Bot asked for alphanumeric order ID over voice instead of auto-matching via the shopper's registered phone number."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 22.3,
+        "text": "Chhodo yaar, main app mein hi dekh lunga. [Shopper disconnected]"
+      }
+    ]
+  },
+  {
+    "id": "CP-1023",
+    "brand": "Minimalist",
+    "customerName": "Isha Rao",
+    "workflow": "Abandoned Cart Recovery",
+    "language": "Hinglish",
+    "outcome": "Converted",
+    "failureMode": "None",
+    "audioUrl": "/calls/CP-1023.wav",
+    "durationSec": 46.7,
+    "connected": true,
+    "qaScore": 95,
+    "rubric": {
+      "resolution": 96,
+      "scriptAdherence": 94,
+      "turnTaking": 92,
+      "objectionHandling": 98
+    },
+    "tags": [
+      "Cart Recovered",
+      "WhatsApp UPI Link",
+      "Bundle Upsell"
+    ],
+    "rootCauseSummary": "Bot handled the combo-price question directly, applied the verified ₹100 prepaid discount, and sent a 1-tap WhatsApp UPI checkout link that converted on-call.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0.0,
+        "text": "Hi Isha! Minimalist se call hai. Aapke cart mein 10% Niacinamide Serum aur SPF 50 Sunscreen pending hai—kya koi doubt tha order complete karne mein?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 11.7,
+        "text": "Haan, bas ye check karna tha ki combo pe prepaid discount ke baad final amount kitna padega?"
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 20.7,
+        "text": "UPI prepaid pe ₹100 off lag ke final price ₹799 hoga, plus free express delivery. Kya main WhatsApp pe direct checkout link bhej doon?"
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 35.2,
+        "text": "Awesome, bhej do… haan link aa gaya, maine UPI se pay kar diya."
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 41.5,
+        "text": "Order confirm ho gaya Isha! Tracking details WhatsApp pe aa jayengi. Thank you!"
+      }
+    ]
+  },
+  {
+    "id": "CP-1022",
+    "brand": "boAt",
+    "customerName": "Rohan Das",
+    "workflow": "Order Tracking",
+    "language": "Hindi",
+    "outcome": "Resolved",
+    "failureMode": "None",
+    "audioUrl": "/calls/CP-1022.wav",
+    "durationSec": 31.4,
+    "connected": true,
+    "qaScore": 93,
+    "rubric": {
+      "resolution": 95,
+      "scriptAdherence": 92,
+      "turnTaking": 90,
+      "objectionHandling": 94
+    },
+    "tags": [
+      "Auto Phone Lookup",
+      "Proactive ETA",
+      "WhatsApp Tracking"
+    ],
+    "rootCauseSummary": "Bot auto-identified the Airdopes order via registered mobile number, explained the Jaipur hub scan transparently, and pushed the live tracking link to WhatsApp.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0.0,
+        "text": "नमस्ते रोहन जी, बोट सपोर्ट से बोल रही हूँ। आपके रजिस्टर्ड नंबर से एयरडोप्स 141 का ऑर्डर दिख रहा है—क्या आप इसकी डिलीवरी के बारे में पूछ रहे हैं?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 11.0,
+        "text": "हाँ जी, कल आने वाला था लेकिन अभी तक कोई अपडेट नहीं आया।"
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 14.8,
+        "text": "आपका पार्सल आज सुबह जयपुर हब पहुँच गया है और कल शाम 6 बजे तक डिलीवर हो जाएगा। क्या मैं व्हाट्सऐप पर लाइव ट्रैकिंग लिंक भेज दूँ?"
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 24.2,
+        "text": "जी बिल्कुल, लिंक भेज दीजिए। धन्यवाद।"
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 27.6,
+        "text": "लिंक भेज दिया गया है रोहन जी, आपका दिन शुभ हो!"
+      }
+    ]
+  },
+  {
+    "id": "CP-1021",
+    "brand": "The Whole Truth",
+    "customerName": "Ananya Iyer",
+    "workflow": "COD Confirmation",
+    "language": "Hinglish",
+    "outcome": "Converted",
+    "failureMode": "None",
+    "audioUrl": "/calls/CP-1021.wav",
+    "durationSec": 31.3,
+    "connected": true,
+    "qaScore": 97,
+    "rubric": {
+      "resolution": 98,
+      "scriptAdherence": 96,
+      "turnTaking": 96,
+      "objectionHandling": 98
+    },
+    "tags": [
+      "COD Confirmed",
+      "Delivery Note Saved",
+      "Prepaid Nudge"
+    ],
+    "rootCauseSummary": "Bot confirmed COD order cleanly, captured the 'leave at tower reception' instruction without interrupting, and logged it directly to the courier webhook.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0.0,
+        "text": "Hi Ananya, The Whole Truth se call hai! Aapka Double Cocoa Protein Bars ka ₹649 ka COD order dispatch ke liye ready hai—kya confirm kar dein?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 11.1,
+        "text": "Haan confirm hai, bas delivery boy ko bol dena Indiranagar office reception pe de de agar main meeting mein hoon."
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 19.5,
+        "text": "Bilkul, maine 'leave at Indiranagar office reception' note add kar diya hai. Kal dopahar tak delivery ho jayegi—order confirm kar diya hai!"
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 29.8,
+        "text": "Perfect, thank you!"
+      }
+    ]
+  },
+  {
+    "id": "CP-1020",
+    "brand": "Mokobara",
+    "customerName": "Ritu Kapoor",
+    "workflow": "Abandoned Cart Recovery",
+    "language": "Hinglish",
+    "outcome": "Dropped",
+    "failureMode": "None",
+    "audioUrl": "/calls/CP-1020.wav",
+    "durationSec": 9.0,
+    "connected": false,
+    "qaScore": 0,
+    "rubric": {
+      "resolution": 0,
+      "scriptAdherence": 0,
+      "turnTaking": 0,
+      "objectionHandling": 0
+    },
+    "tags": [
+      "No Answer",
+      "WhatsApp Fallback Queued"
+    ],
+    "rootCauseSummary": "Call rang for 9 seconds with no pickup; automatically queued for a WhatsApp cart-recovery follow-up.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0.0,
+        "text": "[No answer after 9s ring — automated WhatsApp cart recovery message queued]"
+      }
+    ]
+  }
+]

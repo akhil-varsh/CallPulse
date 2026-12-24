@@ -1,0 +1,462 @@
+[
+  {
+    "id": "CP-1028",
+    "brand": "Mokobara",
+    "customerName": "Aarav Sharma",
+    "workflow": "COD Confirmation",
+    "language": "Hinglish",
+    "outcome": "Transferred to Human",
+    "failureMode": "ASR Mangled Entity/Address",
+    "audioUrl": "/calls/CP-1028.wav",
+    "durationSec": 24,
+    "connected": true,
+    "qaScore": 42,
+    "rubric": {
+      "resolution": 34,
+      "scriptAdherence": 44,
+      "turnTaking": 42,
+      "objectionHandling": 42
+    },
+    "tags": [
+      "Pincode",
+      "Locality"
+    ],
+    "rootCauseSummary": "The recognizer split Koramangala and lost a zero. The bot rejected the corrected address.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0,
+        "text": "Aarav ji, cabin bag ka COD order confirm karein?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 5,
+        "text": "Haan, Koramangala fourth block, pincode 560034.",
+        "asrRawWithoutKeyterms": "Haan, Kora mangal fourth block, 56034.",
+        "asrWithKeyterms": "Haan, Koramangala fourth block, pincode 560034."
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 10,
+        "text": "Kora mangal, 56034 invalid hai. Phir boliye.",
+        "isFailureTurn": true,
+        "failureNote": "The recognizer split Koramangala and lost a zero. The bot rejected the corrected address."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 15,
+        "text": "Do baar bola, kisi agent ko do."
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 20,
+        "text": "Main agent se connect karti hoon."
+      }
+    ]
+  },
+  {
+    "id": "CP-1027",
+    "brand": "Mamaearth",
+    "customerName": "Priya Verma",
+    "workflow": "Abandoned Cart Recovery",
+    "language": "Hinglish",
+    "outcome": "Transferred to Human",
+    "failureMode": "Objection Mishandling",
+    "audioUrl": "/calls/CP-1027.wav",
+    "durationSec": 25,
+    "connected": true,
+    "qaScore": 54,
+    "rubric": {
+      "resolution": 46,
+      "scriptAdherence": 56,
+      "turnTaking": 54,
+      "objectionHandling": 54
+    },
+    "tags": [
+      "Price",
+      "Coupon"
+    ],
+    "rootCauseSummary": "The bot repeated checkout instructions after the shopper flagged a missing discount.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0,
+        "text": "Ubtan face wash cart mein hai. Order kar dein?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 5,
+        "text": "Coupon lagaya tha, price abhi bhi high hai."
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 10,
+        "text": "Checkout link pe full amount pay karein.",
+        "isFailureTurn": true,
+        "failureNote": "The bot repeated checkout instructions after the shopper flagged a missing discount."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 15,
+        "text": "Discount ke bina nahi chahiye."
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 20,
+        "text": "Link abhi bhejti hoon."
+      }
+    ]
+  },
+  {
+    "id": "CP-1026",
+    "brand": "Zouk",
+    "customerName": "Neha Singh",
+    "workflow": "Refund / Damaged Item",
+    "language": "Hindi",
+    "outcome": "Transferred to Human",
+    "failureMode": "Policy Dead-End",
+    "audioUrl": "/calls/CP-1026.wav",
+    "durationSec": 26,
+    "connected": true,
+    "qaScore": 48,
+    "rubric": {
+      "resolution": 40,
+      "scriptAdherence": 50,
+      "turnTaking": 48,
+      "objectionHandling": 48
+    },
+    "tags": [
+      "Damage",
+      "Refund"
+    ],
+    "rootCauseSummary": "The return menu required an intact bag and offered no damage claim path.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0,
+        "text": "आपका बैग कब आया था?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 5,
+        "text": "आज ही आया, पट्टा टूटा है।"
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 10,
+        "text": "सिर्फ सही हालत में वापसी होगी।",
+        "isFailureTurn": true,
+        "failureNote": "The return menu required an intact bag and offered no damage claim path."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 15,
+        "text": "तो शिकायत कैसे करूँ?"
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 20,
+        "text": "मैं आपकी बात टीम से करवाती हूँ।"
+      }
+    ]
+  },
+  {
+    "id": "CP-1025",
+    "brand": "Beardo",
+    "customerName": "Sai Kumar",
+    "workflow": "COD Confirmation",
+    "language": "Telugu-English",
+    "outcome": "Transferred to Human",
+    "failureMode": "Barge-In / Turn Loop",
+    "audioUrl": "/calls/CP-1025.wav",
+    "durationSec": 27,
+    "connected": true,
+    "qaScore": 39,
+    "rubric": {
+      "resolution": 31,
+      "scriptAdherence": 41,
+      "turnTaking": 12,
+      "objectionHandling": 39
+    },
+    "tags": [
+      "Overlap",
+      "COD"
+    ],
+    "rootCauseSummary": "The bot restarted confirmation during a delivery instruction and masked the answer.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0,
+        "text": "Mee COD order confirm chestara?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 5,
+        "text": "Avunu, kaani delivery evening…"
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 10,
+        "text": "Confirm chestara? Yes or no?",
+        "isFailureTurn": true,
+        "failureNote": "The bot restarted confirmation during a delivery instruction and masked the answer."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 15,
+        "text": "Oka nimisham, evening…"
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 20,
+        "text": "Confirm chestara?"
+      }
+    ]
+  },
+  {
+    "id": "CP-1024",
+    "brand": "Snitch",
+    "customerName": "Kavin Raj",
+    "workflow": "Refund / Damaged Item",
+    "language": "Tamil-English",
+    "outcome": "Transferred to Human",
+    "failureMode": "Policy Dead-End",
+    "audioUrl": "/calls/CP-1024.wav",
+    "durationSec": 28,
+    "connected": true,
+    "qaScore": 58,
+    "rubric": {
+      "resolution": 50,
+      "scriptAdherence": 60,
+      "turnTaking": 58,
+      "objectionHandling": 58
+    },
+    "tags": [
+      "Size",
+      "Exchange"
+    ],
+    "rootCauseSummary": "The exchange flow blocked a size change when the original colour sold out.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0,
+        "text": "Size enna venum?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 5,
+        "text": "Medium venum, black illana blue okay."
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 10,
+        "text": "Black stock illa. Exchange panna mudiyathu.",
+        "isFailureTurn": true,
+        "failureNote": "The exchange flow blocked a size change when the original colour sold out."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 15,
+        "text": "Blue irukku, support connect pannunga."
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 20,
+        "text": "Team kitta connect panren."
+      }
+    ]
+  },
+  {
+    "id": "CP-1023",
+    "brand": "Minimalist",
+    "customerName": "Isha Rao",
+    "workflow": "Abandoned Cart Recovery",
+    "language": "Hinglish",
+    "outcome": "Converted",
+    "failureMode": "None",
+    "audioUrl": "/calls/CP-1023.wav",
+    "durationSec": 29,
+    "connected": true,
+    "qaScore": 96,
+    "rubric": {
+      "resolution": 88,
+      "scriptAdherence": 98,
+      "turnTaking": 96,
+      "objectionHandling": 96
+    },
+    "tags": [
+      "Cart",
+      "Offer"
+    ],
+    "rootCauseSummary": "The shopper accepted the verified bundle price and completed checkout.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0,
+        "text": "Serum cart mein reh gaya, help chahiye?"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 5,
+        "text": "Combo ka final price kya hai?"
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 10,
+        "text": "Discount ke baad 799 hai. Link bhejun?"
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 15,
+        "text": "Haan, payment ho gaya."
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 20,
+        "text": "Order confirm ho gaya."
+      }
+    ]
+  },
+  {
+    "id": "CP-1022",
+    "brand": "boAt",
+    "customerName": "Rohan Das",
+    "workflow": "Order Tracking",
+    "language": "Hindi",
+    "outcome": "Resolved",
+    "failureMode": "None",
+    "audioUrl": "/calls/CP-1022.wav",
+    "durationSec": 24,
+    "connected": true,
+    "qaScore": 94,
+    "rubric": {
+      "resolution": 86,
+      "scriptAdherence": 96,
+      "turnTaking": 94,
+      "objectionHandling": 94
+    },
+    "tags": [
+      "Tracking",
+      "ETA"
+    ],
+    "rootCauseSummary": "The agent verified the order and shared the delayed delivery window.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0,
+        "text": "ऑर्डर के आखिरी चार अंक बताएं।"
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 5,
+        "text": "चार दो तीन सात। कब आएगा?"
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 10,
+        "text": "पार्सल जयपुर पहुंच गया है। कल शाम तक आएगा।"
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 15,
+        "text": "ट्रैकिंग लिंक भेज दीजिए।"
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 20,
+        "text": "लिंक भेज दिया है।"
+      }
+    ]
+  },
+  {
+    "id": "CP-1021",
+    "brand": "The Whole Truth",
+    "customerName": "Ananya Iyer",
+    "workflow": "COD Confirmation",
+    "language": "Hinglish",
+    "outcome": "Converted",
+    "failureMode": "None",
+    "audioUrl": "/calls/CP-1021.wav",
+    "durationSec": 25,
+    "connected": true,
+    "qaScore": 98,
+    "rubric": {
+      "resolution": 90,
+      "scriptAdherence": 100,
+      "turnTaking": 98,
+      "objectionHandling": 98
+    },
+    "tags": [
+      "COD",
+      "Confirmed"
+    ],
+    "rootCauseSummary": "The shopper verified the amount and confirmed delivery at reception.",
+    "turns": [
+      {
+        "id": 0,
+        "speaker": "bot",
+        "timestampSec": 0,
+        "text": "Protein bars ka COD order hai."
+      },
+      {
+        "id": 1,
+        "speaker": "shopper",
+        "timestampSec": 5,
+        "text": "Amount kitna hai?"
+      },
+      {
+        "id": 2,
+        "speaker": "bot",
+        "timestampSec": 10,
+        "text": "649 rupees, delivery kal hai."
+      },
+      {
+        "id": 3,
+        "speaker": "shopper",
+        "timestampSec": 15,
+        "text": "Haan confirm, reception pe dena."
+      },
+      {
+        "id": 4,
+        "speaker": "bot",
+        "timestampSec": 20,
+        "text": "Confirmed, instruction add kar diya."
+      }
+    ]
+  }
+]
