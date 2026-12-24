@@ -60,6 +60,9 @@ nav button:hover { color: var(--ink); background: transparent; }
 nav button.active { border-bottom-color: var(--green); color: var(--green-dark); }
 nav button svg { width: 15px; height: 15px; }
 .topbar-meta { display: flex; align-items: center; gap: 16px; }
+.github-link { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #dfe7dd; border-radius: 50%; color: #59645d; background: #fff; text-decoration: none; transition: color .16s, border-color .16s, background .16s, transform .16s; }
+.github-link:hover { border-color: #bdc9bc; color: var(--green-dark); background: #f7faf6; transform: translateY(-1px); }
+.github-link svg { width: 17px; height: 17px; }
 .demo-status { display: inline-flex; align-items: center; gap: 8px; color: #64716a; font-size: 11px; font-weight: 600; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #4a9c68; box-shadow: 0 0 0 3px #4a9c681c; }
 .avatar { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #dfe7dd; border-radius: 50%; color: #3a6549; background: #eaf1e8; font-size: 11px; font-weight: 700; }

@@ -1,5 +1,5 @@
 'use client'
-import { Activity, AudioLines, FlaskConical, Headphones, LayoutDashboard } from 'lucide-react'
+import { Activity, AudioLines, FlaskConical, Github, Headphones, LayoutDashboard } from 'lucide-react'
 import { useState } from 'react'
 import seed from '@/data/calls.json'
 import { CallRecord } from '@/types/callpulse'
@@ -54,6 +54,9 @@ export default function Page() {
             ))}
           </nav>
           <div className="topbar-meta">
+            <a className="github-link" href="https://github.com/akhil-varsh/CallPulse" target="_blank" rel="noopener noreferrer" aria-label="View CallPulse on GitHub" title="View on GitHub">
+              <Github />
+            </a>
             <span className="avatar" aria-label="Signed in as Akhil">AK</span>
           </div>
         </div>
