@@ -37,8 +37,8 @@ export default function CallTable({ calls, inspect }: { calls: CallRecord[]; ins
                 <td>{call.language}</td>
                 <td><Badge c={call} /></td>
                 <td>{call.failureMode === 'None' ? '—' : call.failureMode}</td>
-                <td><b className={call.qaScore < 60 ? 'text-rose-600' : 'text-emerald-700'}>{call.qaScore}</b><span className="text-gray-400"> / 100</span></td>
-                <td>{Math.floor(call.durationSec / 60)}:{String(Math.floor(call.durationSec % 60)).padStart(2, '0')}</td>
+                <td><b className={`tabular-nums ${call.qaScore < 60 ? 'text-rose-600' : 'text-emerald-700'}`}>{call.qaScore}</b><span className="text-gray-400"> / 100</span></td>
+                <td className="font-mono text-xs tabular-nums">{Math.floor(call.durationSec / 60)}:{String(Math.floor(call.durationSec % 60)).padStart(2, '0')}</td>
                 <td><ChevronRight className="text-gray-300" /></td>
               </tr>
             ))}

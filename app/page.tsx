@@ -54,7 +54,6 @@ export default function Page() {
             ))}
           </nav>
           <div className="topbar-meta">
-            <span className="demo-status"><span className="status-dot" />Demo workspace</span>
             <span className="avatar" aria-label="Signed in as Akhil">AK</span>
           </div>
         </div>
@@ -71,13 +70,13 @@ export default function Page() {
               <div className="overview-glance">
                 <span className="overview-glance-label">DEMO DATASET · ALL CALLS</span>
                 <div className="overview-summary">
-                  <strong>{String(calls.length).padStart(2, '0')}</strong>
+                  <strong className="tabular-nums">{String(calls.length).padStart(2, '0')}</strong>
                   <span>conversation<br />records</span>
                 </div>
                 <div className="overview-breakdown">
-                  <div><span>Connected</span><strong>{connectedCount}</strong></div>
-                  <div><span>Transfers</span><strong>{transferCount}</strong></div>
-                  <div><span>Drops</span><strong>{dropCount}</strong></div>
+                  <div><span>Connected</span><strong className="tabular-nums">{connectedCount}</strong></div>
+                  <div><span>Transfers</span><strong className="tabular-nums">{transferCount}</strong></div>
+                  <div><span>Drops</span><strong className="tabular-nums">{dropCount}</strong></div>
                 </div>
               </div>
             )}

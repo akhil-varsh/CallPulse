@@ -106,8 +106,8 @@ export default function ScriptFixer({ calls }: { calls: CallRecord[] }) {
           </div>
 
           <div className="script-footer">
-            <div><span className="script-footer-label">Test hypothesis</span><strong>{result.projectedTransferDropPct}%</strong><span>potential transfer reduction</span></div>
-            <div className="script-edge-cases"><span className="script-footer-label">Keep in mind</span><ul>{result.edgeCases.map(item => <li key={item}>{item}</li>)}</ul></div>
+            <div><span className="script-footer-label">Test hypothesis</span><strong className="tabular-nums">{result.projectedTransferDropPct}%</strong><span>potential transfer reduction</span></div>
+            <div className="script-edge-cases"><span className="script-footer-label">Keep in mind</span><ul className="list-disc space-y-1.5 pl-4">{result.edgeCases.map(item => <li key={item}>{item}</li>)}</ul></div>
           </div>
           <small className="script-disclaimer">Illustrative hypothesis only. Validate with real conversations before rollout.</small>
         </div>
