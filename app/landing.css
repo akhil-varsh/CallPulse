@@ -36,9 +36,11 @@
   content: ''; position: absolute; inset: -4% -7%; background: radial-gradient(#70685935 .8px, transparent 1px) 50% 50% / 19px 19px;
   mask-image: radial-gradient(ellipse, #000 32%, transparent 74%);
 }
-.orb { position: absolute; width: 112%; top: 48%; left: 50%; transform: translate(-50%,-50%); }
-.orb img { width: 100%; animation: float 26s ease-in-out infinite; }
-.playing .orb { animation: beat 1.38s ease-in-out infinite alternate; }
+.orb { position: absolute; width: 96%; aspect-ratio: 1; top: 46%; left: 50%; transform: translate(-50%,-50%); }
+.orb img { display: none; }
+.orb::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; background: repeating-radial-gradient(circle at center, transparent 0 26px, #d9d7d0 27px 28px, transparent 29px 50px); opacity: .8; }
+.orb::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, #d1cfc7 20%, #a8a59b 50%, #d1cfc7 80%, transparent); box-shadow: 0 0 50px 9px #f54b1715; }
+.playing .orb::after { animation: scan 1.2s ease-in-out infinite alternate; }
 .signal figcaption { position: absolute; top: 100%; font-size: 11px; letter-spacing: .075em; white-space: pre; }
 .signal i { width: 13px; height: 13px; position: absolute; color: #a4a199; background: linear-gradient(currentColor,currentColor) center/100% 1px no-repeat, linear-gradient(currentColor,currentColor) center/1px 100% no-repeat; }
 .signal i:nth-of-type(odd) { left: 2%; }
@@ -48,14 +50,7 @@
 .levels { display: flex; align-items: center; gap: 2px; }
 .levels b { width: 2px; border-radius: 1px; background: var(--orange); }
 .playing .levels b { animation: levels .45s infinite alternate; }
-@keyframes float {
-  0%,100% { transform: rotate(-8deg) scale(.98); }
-  50% { transform: translateY(-1.5%) rotate(9deg) scale(1.02); }
-}
-@keyframes beat {
-  0%, 58% { scale: 1; }
-  38%, 100% { scale: 1.048; }
-}
+@keyframes scan { to { transform: translateY(45px); background-color: #f54b1766; } }
 @keyframes levels { to { transform: scaleY(.35); } }
 .features { display: grid; grid-template-columns: repeat(3,1fr); padding: 46px 0 64px; border-top: 1px solid #d8d7d0; }
 .features a { padding-inline: min(4vw,64px); }

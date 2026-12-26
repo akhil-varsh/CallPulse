@@ -20,8 +20,11 @@ function parseJsonObject(text:string){
    else if(char==='"')inString=false
   }else if(char==='"')inString=true
   else if(char==='{')depth++
-  else if(char==='}'&&--depth===0){
+  else if(char==='}') {
+   depth--
+   if(depth===0){
    try{return JSON.parse(candidate.slice(start,i+1))}catch{break}
+   }
   }
  }
  throw Error('Model response contained invalid JSON.')
@@ -38,7 +41,7 @@ export async function judge<T>(task:string,input:unknown,schema:z.ZodType<T>){
  body:JSON.stringify(gemini?{contents:[{parts:[{text:system+'\n'+content}]}],generationConfig:{responseMimeType:'application/json'}}:{model:'sarvam-105b',messages:[{role:'system',content:system},{role:'user',content}],response_format:responseFormat})})
  if(!response.ok) throw Error(`Model request failed with HTTP ${response.status}.`)
  const result=await response.json()
- const text=gemini?result.candidates?.[0]?.content?.parts?.[0]?.text:result.choices?.[0]?.message?.content
+ const text=gemini?result.candidates?.[0]?.content?.parts?.map((part:{text?:string})=>part.text??'').join(''):result.choices?.[0]?.message?.content
  if(typeof text!=='string') throw Error('Model response did not contain JSON text.')
  const parsed=parseJsonObject(text)
  return schema.parse(parsed)
