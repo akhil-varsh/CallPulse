@@ -41,75 +41,53 @@ export default function ScriptFixer({ calls }: { calls: CallRecord[] }) {
     }
   }
 
-  const choices = modes.slice(1).map(item => {
-    const clusterCalls = calls.filter(call => call.failureMode === item)
-    return { item, summary: clusterBreakdown(clusterCalls) }
-  })
-
+  const busy = status === 'Generating…'
   return (
-    <article>
-      <div className="script-intro">
-        <div>
-          <div className="eyebrow">From pattern to practice</div>
-          <h2>Explore a conversation failure</h2>
-          <p>Choose a recurring issue to generate a thoughtful script alternative and a testable success measure.</p>
-        </div>
-        <div className="script-signal"><span className="status-dot" />{clusterBreakdown(calls)}</div>
-      </div>
-
+    <article className="lab">
       <div className="script-controls">
-        <label className="script-field">
-          <span>Failure pattern</span>
-          <select value={mode} onChange={event => { setMode(event.target.value); save(undefined); setSource(undefined); setStatus('') }}>
-            {choices.map(({ item, summary }) => (
-              <option key={item} value={item}>{item} — {summary}</option>
-            ))}
+        <label>
+          Failure pattern
+          <select disabled={busy} value={mode} onChange={event => {
+            setMode(event.target.value)
+            save(undefined)
+            setSource(undefined)
+            setStatus('')
+          }}>
+            {modes.slice(1).map(item => <option key={item}>{item}</option>)}
           </select>
         </label>
-        <button className="primary" disabled={status === 'Generating…'} onClick={() => generate(false)}>Generate cached baseline</button>
-        <button className="secondary" disabled={status === 'Generating…'} onClick={() => generate(true)}>Regenerate live</button>
+        <button className="primary" disabled={busy} onClick={() => generate(false)}>View baseline</button>
+        <button className="secondary" disabled={busy} onClick={() => generate(true)}>Generate live</button>
       </div>
-      {status && <p className={`script-status ${status === 'Generating…' || status.includes('Generating') ? '' : 'error'}`} role="status">{status}</p>}
-
+      <p className="mt-4">{clusterBreakdown(matchingCalls)}</p>
+      {status && <p className="mt-4" role="status">{status}</p>}
       {result && (
         <div className="script-result">
-          <div className="script-source-row">
-            <span className={`script-source-pill ${source?.mode === 'live' ? 'live' : ''}`}>
-              {source?.mode === 'live' ? `Live · ${source.model ?? 'Sarvam-105B'}` : 'Cached baseline'}
-            </span>
+          <div className="eyebrow">
+            {source?.mode === 'live' ? 'Live · ' + (source.model ?? 'Sarvam-105B') : 'Cached baseline'}
           </div>
-          <div className="script-summary">
-            <div className="eyebrow">Opportunity brief</div>
-            <h2>{result.problemStatement}</h2>
-            <div className="script-summary-grid">
-              <div><span>Likely root cause</span><p>{result.rootCause}</p></div>
-              <div><span>Success measure</span><p>{result.successMetric}</p></div>
-            </div>
-          </div>
-
+          <h2>{result.problemStatement}</h2>
           <div className="script-comparison">
-            <section className="script-option current">
-              <div className="script-option-label"><span className="script-option-mark">01</span>Current response</div>
-              <p>{result.controlScript}</p>
-            </section>
-            <section className="script-option proposed">
-              <div className="script-option-label"><span className="script-option-mark">02</span>Suggested alternative</div>
-              <p>{result.variantBScript}</p>
-            </section>
+            <section><h3>Current response</h3><p>{result.controlScript}</p></section>
+            <section><h3>Suggested alternative</h3><p>{result.variantBScript}</p></section>
           </div>
-
-          <div className="script-replay">
-            <div className="eyebrow">A moment to get right</div>
-            <div className="script-line"><span>Customer</span><p>{result.simulatedFixedTurn.shopper}</p></div>
-            <div className="script-line"><span>Before</span><p>{result.simulatedFixedTurn.oldBot}</p></div>
-            <div className="script-line better"><span>After</span><p>{result.simulatedFixedTurn.newBot}</p></div>
-          </div>
-
-          <div className="script-footer">
-            <div><span className="script-footer-label">Test hypothesis</span><strong className="tabular-nums">{result.projectedTransferDropPct}%</strong><span>potential transfer reduction</span></div>
-            <div className="script-edge-cases"><span className="script-footer-label">Keep in mind</span><ul className="list-disc space-y-1.5 pl-4">{result.edgeCases.map(item => <li key={item}>{item}</li>)}</ul></div>
-          </div>
-          <small className="script-disclaimer">Illustrative hypothesis only. Validate with real conversations before rollout.</small>
+          <details>
+            <summary>Root cause and example conversation</summary>
+            <p>{result.rootCause}</p>
+            <h3>Customer</h3><p>{result.simulatedFixedTurn.shopper}</p>
+            <h3>Before</h3><p>{result.simulatedFixedTurn.oldBot}</p>
+            <h3>After</h3><p>{result.simulatedFixedTurn.newBot}</p>
+          </details>
+          <details>
+            <summary>Test hypothesis and success measure</summary>
+            <p><strong>{result.projectedTransferDropPct}% potential transfer reduction</strong></p>
+            <p>{result.successMetric}</p>
+            <small>Illustrative hypothesis only. Validate with real conversations before rollout.</small>
+          </details>
+          <details>
+            <summary>Edge cases</summary>
+            <ul className="list-disc space-y-3 pl-4">{result.edgeCases.map(item => <li key={item}>{item}</li>)}</ul>
+          </details>
         </div>
       )}
     </article>

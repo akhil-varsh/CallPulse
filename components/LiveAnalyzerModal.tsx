@@ -1,6 +1,8 @@
 import {useState,useRef,useEffect} from 'react'
 import {workflows,CallRecord} from '@/types/callpulse'
 export default function LiveAnalyzerModal({close,add}:{close:()=>void,add:(c:CallRecord)=>void}){
+ const dialog=useRef<HTMLDialogElement>(null)
+ useEffect(()=>{dialog.current?.showModal()},[])
  const [file,set]=useState<File>()
  const [status,msg]=useState('')
  const recorder=useRef<MediaRecorder|null>(null)
@@ -16,7 +18,7 @@ export default function LiveAnalyzerModal({close,add}:{close:()=>void,add:(c:Cal
  setTimeout(()=>{if(r.state==='recording')r.stop()},29000)
  }catch{msg('Microphone unavailable. Upload a file instead.')}
  }
- return <div className="modal-backdrop fixed inset-0 grid place-items-center z-20 p-4"><article role="dialog" aria-modal="true" aria-labelledby="analyze-title" className="modal-card w-[min(480px,95vw)]"><button className="secondary float-right" onClick={close}>Close</button><div className="eyebrow">Conversation intelligence</div><h2 id="analyze-title">Analyze a call</h2><p className="mt-1 text-xs">Upload or record a short clip to see what happened in the conversation.</p>
+ return <dialog ref={dialog} onCancel={close} aria-labelledby="analyze-title"><article><button className="secondary float-right" onClick={close}>Close</button><h2 id="analyze-title">Analyze a call</h2><p className="mt-4">Use a clip up to 30 seconds and 4 MB. Analysis sends audio to Sarvam and the transcript to the configured AI provider.</p>
  <form className="grid gap-4 mt-6" onSubmit={async e=>{
  e.preventDefault()
  if(!file)return
@@ -37,9 +39,9 @@ export default function LiveAnalyzerModal({close,add}:{close:()=>void,add:(c:Cal
  else msg(data.error)
  }catch{msg('Unable to analyze this file. Try a smaller WAV or MP3.')}
  }}>
- <select name="workflow">{workflows.map(w=><option key={w}>{w}</option>)}</select>
- WAV or MP3 · 30 seconds max<input type="file" accept=".wav,.mp3" onChange={e=>set(e.target.files?.[0])}/>
- <button type="button" className="border" onClick={()=>status==='Recording…'?recorder.current?.stop():record()}>{status==='Recording…'?'Stop recording':'Record clip'}</button>{file?.name}
+ <label>Workflow<select name="workflow">{workflows.map(w=><option key={w}>{w}</option>)}</select></label>
+ <label>Upload WAV or MP3<input disabled={status.endsWith('…')} type="file" accept=".wav,.mp3" onChange={e=>set(e.target.files?.[0])}/></label>
+ <button type="button" className="secondary" disabled={status==='Analyzing…'} onClick={()=>status==='Recording…'?recorder.current?.stop():record()}>{status==='Recording…'?'Stop recording':'Record clip'}</button>{file && <small>Selected clip · {file.name}</small>}
  <label>Keyterms<input className="w-full border p-2" name="keyterms" defaultValue="COD, pincode, refund, exchange, Koramangala, Hyderabad, Mokobara, Mamaearth"/></label>
- {status}<button className="primary" disabled={!file||status.endsWith('…')}>Analyze clip</button></form></article></div>
+ <span role="status">{status}</span><button className="primary" disabled={!file||status.endsWith('…')}>Analyze clip</button></form></article></dialog>
 }
