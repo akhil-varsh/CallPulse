@@ -19,14 +19,14 @@ const questions = [
 
 export default function LandingPage() {
   return <div className="landing">
-    <header className="site-header shell">
+    <header className="mast"><div className="site-header shell">
       <Brand />
       <nav aria-label="Landing page"><a href="#product">Product</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
       <div className="site-actions">
         <a href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight /></a>
         <Link href="/dashboard" className="primary">Open app <ArrowUpRight /></Link>
       </div>
-    </header>
+    </div></header>
     <main>
       <SignalDemo />
       <section className="features shell" id="product" aria-label="Product features">
